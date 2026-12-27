@@ -1,0 +1,48 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes: string;
+  maxWidth?: number;
+  aboveFold?: boolean;
+  fitToOriginal?: boolean;
+}
+const { src, alt, sizes, maxWidth = 1440, aboveFold = false, fitToOriginal = false } = Astro.props;
+const images = import.meta.glob<ImageMetadata>(
+  ['/images/**/*.{jpeg,jpg,JPG,png,webp}', '/src/assets/projects/*.{jpeg,jpg,JPG,png,webp}'],
+  { import: 'default' },
+);
+const source = decodeURIComponent(src).replace(/^\/project-images\//, '/src/assets/projects/');
+const load = images[source];
+if (!load) throw new Error(`Missing image with exact path: ${src}`);
+const original = await load();
+const { width, height } = original;
+
+const limit = Math.min(width, maxWidth);
+const widths = [360, 540, 760, 1040].filter((candidate) => candidate < limit);
+widths.push(limit);
+
+const image = limit <= 360 || (width <= 760 && fitToOriginal)
+  ? { src, srcSet: { attribute: undefined }, attributes: { width, height } }
+  : await getImage({
+    src: original,
+    width: widths[0],
+    widths,
+    sizes,
+    format: 'webp',
+  });
+---
+<img
+  src={image.src}
+  srcset={image.srcSet.attribute || undefined}
+  sizes={image.srcSet.attribute ? sizes : undefined}
+  alt={alt}
+  width={image.attributes.width}
+  height={image.attributes.height}
+  loading={aboveFold ? 'eager' : 'lazy'}
+  decoding="async"
+  fetchpriority={aboveFold ? 'high' : undefined}
+/>

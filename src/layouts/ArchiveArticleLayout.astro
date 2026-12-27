@@ -1,0 +1,41 @@
+---
+import type { MarkdownHeading } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import ArticleContents from '../components/ArticleContents.astro';
+import Link from '../components/Link.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
+import Technologies from '../components/Technologies.astro';
+import { displayDate, groupId } from '../lib/site';
+import SiteLayout from './SiteLayout.astro';
+
+interface Props {
+  entry: CollectionEntry<'archive'>;
+  headings: MarkdownHeading[];
+}
+const { entry: { data }, headings } = Astro.props;
+---
+<SiteLayout title={data.title} description={data.description} section="Archives" image={data.cover} article>
+  <article>
+    <div class="mast">
+      <div>
+        <a class="kicker" href="/archives/">← Archives</a>
+        <h1 id="page-title">{data.title}</h1>
+        <time datetime={data.date}>{displayDate(data.date, 'long')}</time>
+        <Technologies items={data.technologies} />
+      </div>
+      <a class="photo" href={data.cover.src} aria-label={`Original cover, ${data.cover.alt}`}>
+        <ResponsiveImage src={data.cover.src} alt={data.cover.alt}
+          sizes="(max-width: 740px) 90vw, (max-width: 1370px) 34vw, 460px"
+          maxWidth={1040} aboveFold />
+      </a>
+    </div>
+    <div class="reading">
+      <ArticleContents {headings} />
+      <div class="prose"><slot /></div>
+    </div>
+    <nav class="archive-call archive-links" aria-label="More historical projects">
+      <Link href="/archives/">Browse archives</Link>
+      {data.tags.map((tag) => <Link href={`/tags/#${groupId(tag)}`}>{tag}</Link>)}
+    </nav>
+  </article>
+</SiteLayout>

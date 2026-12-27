@@ -1,0 +1,66 @@
+---
+import Intro from '../components/Intro.astro';
+import Link from '../components/Link.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { publishedProjects } from '../lib/content';
+import { owner, profiles } from '../lib/site';
+
+const featured = (await publishedProjects()).filter(({ data }) => data.featured);
+const introduction = 'Senior Data Analyst with 6+ years of experience transforming complex data into actionable business insights through analytics, business intelligence and automation.';
+---
+<SiteLayout title="Data analytics portfolio" description={introduction} image={featured[0]?.data.cover}>
+  <Intro kicker="DATA ANALYTICS / BUSINESS INTELLIGENCE / PRODUCT ANALYTICS" title={owner} description={introduction} hero>
+    <div class="actions">
+      <Link href="/projects/" style="button">Explore projects</Link>
+      <Link href={profiles.github} style="plain" external>GitHub</Link>
+    </div>
+  </Intro>
+  {featured.length > 0 && (
+    <section id="featured" aria-label="Featured projects">
+      {featured.map((project) => <ProjectCard {project} featured />)}
+    </section>
+  )}
+  <section class="expertise" id="expertise">
+    <h2>Technical expertise</h2>
+    <div class="skills">
+      <div>
+        <div class="kicker">SQL · DATABASES</div>
+        <h3>Data Analysis</h3>
+        <p>Advanced SQL, complex analytical queries, segmentation and business performance analysis.</p>
+      </div>
+      <div>
+        <div class="kicker">TABLEAU · POWER BI</div>
+        <h3>Business Intelligence</h3>
+        <p>End-to-end dashboard development, KPI frameworks and decision-support systems.</p>
+      </div>
+      <div>
+        <div class="kicker">PRODUCT · EXPERIMENTATION</div>
+        <h3>Product Analytics</h3>
+        <p>A/B testing, funnel optimization, retention, monetization and subscription economics.</p>
+      </div>
+      <div>
+        <div class="kicker">ETL/ELT · DATA MODELING</div>
+        <h3>Data Architecture</h3>
+        <p>Analytical pipelines, dimensional modeling, data warehousing and validation.</p>
+      </div>
+      <div>
+        <div class="kicker">PYTHON · AUTOMATION</div>
+        <h3>Process Automation</h3>
+        <p>Automated data integration, transformation, monitoring and reporting workflows.</p>
+      </div>
+      <div>
+        <div class="kicker">LLM · AI</div>
+        <h3>AI &amp; Modern Analytics</h3>
+        <p>AI-assisted development, analytical workflows and exploration of emerging technologies.</p>
+      </div>
+    </div>
+  </section>
+  <section class="archive-call row">
+    <div>
+      <h2>Earlier work</h2>
+      <p>City comparisons, crime analysis and SQL exercises from 2018 and 2019.</p>
+    </div>
+    <Link href="/archives/">Browse archives</Link>
+  </section>
+</SiteLayout>

@@ -13,3 +13,9 @@ example/_site
 Gemfile.lock
 node_modules
 npm-debug.log*
+/.astro/
+/dist/
+/docs/design/
+.env
+.env.*
+!.env.example

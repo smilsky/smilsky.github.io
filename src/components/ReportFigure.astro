@@ -1,0 +1,21 @@
+---
+import Figure from './Figure.astro';
+
+interface Props {
+  file: string;
+  alt: string;
+  number: string;
+  title: string;
+  aboveFold?: boolean;
+}
+const { file, alt, number, title, aboveFold } = Astro.props;
+---
+<Figure
+  src={`/project-images/${file}`}
+  {alt}
+  caption={`Fig. ${number}  /  ${title}`}
+  linkLabel={`${title} screenshot`}
+  sizes="(max-width: 740px) 85vw, (max-width: 1370px) 85vw, 1176px"
+  {aboveFold}
+  maxWidth={1600}
+/>

@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Intro from '../components/Intro.astro';
+import Link from '../components/Link.astro';
+import Technologies from '../components/Technologies.astro';
+import SiteLayout from './SiteLayout.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project: { data } } = Astro.props;
+---
+<SiteLayout title={`${data.title} case study`} description={data.summary}
+  section="Projects" image={data.cover} article>
+  <article class="article">
+    <Intro kicker={['Case study', data.subtitle].filter(Boolean).join(' / ')}
+      title={data.title} description={data.introduction ?? data.summary}>
+      <div class="actions">
+        <Technologies items={data.technologies} />
+        {data.repository && <Link href={data.repository} style="plain" external>Project on GitHub</Link>}
+      </div>
+    </Intro>
+    <slot />
+    {data.links?.length && (
+      <section class="sources" id="sources">
+        <h2>Technical sources</h2>
+        <ul role="list">
+          {data.links.map(({ label, href }) => <li><Link href={href} style="plain" external>{label}</Link></li>)}
+        </ul>
+        <div class="actions">
+          {data.repository && <Link href={data.repository} style="button">View repository</Link>}
+          <Link href="/archives/">Browse archives</Link>
+        </div>
+      </section>
+    )}
+  </article>
+</SiteLayout>

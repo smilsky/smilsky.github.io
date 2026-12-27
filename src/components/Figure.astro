@@ -1,0 +1,37 @@
+---
+import Arrow from './Arrow.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import { canonical } from '../lib/site';
+
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  linkLabel?: string;
+  sizes?: string;
+  originalWidth?: number;
+  maxWidth?: number;
+  aboveFold?: boolean;
+}
+const {
+  src, alt, caption, linkLabel, sizes = '(max-width: 740px) 85vw, 710px',
+  originalWidth, maxWidth, aboveFold,
+} = Astro.props;
+const feedUrl = Astro.locals.archiveFeed ? canonical(src) : undefined;
+---
+{feedUrl ? (
+  <figure>
+    <a href={feedUrl}><img src={feedUrl} alt={alt} /></a>
+    <figcaption>{caption}</figcaption>
+  </figure>
+) : (
+<figure>
+  <div class="media-frame" style={originalWidth ? `--figure-width: ${originalWidth}px` : undefined}>
+    <ResponsiveImage {src} {alt} {sizes} {maxWidth} {aboveFold} fitToOriginal={!!originalWidth} />
+  </div>
+  <figcaption>
+    <span>{caption}</span>
+    <a href={src} aria-label={`Full size, ${linkLabel ?? caption}`}>Full size <Arrow external /></a>
+  </figcaption>
+</figure>
+)}

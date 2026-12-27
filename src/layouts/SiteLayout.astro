@@ -1,0 +1,48 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { canonical, owner } from '../lib/site';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  section?: 'Projects' | 'Archives';
+  pageClass?: string;
+  image?: { src: string; alt: string };
+  article?: boolean;
+}
+const { title, description, section, pageClass, image, article = false } = Astro.props;
+const pageTitle = `${title} · ${owner}`;
+const url = canonical(Astro.url.pathname);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" type="application/atom+xml" title="Anton Smilsky Portfolio" href="/feed.xml" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={owner} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    {image && (
+      <Fragment>
+        <meta property="og:image" content={canonical(image.src)} />
+        <meta property="og:image:alt" content={image.alt} />
+      </Fragment>
+    )}
+  </head>
+  <body class={pageClass}>
+    <a class="skip" href="#main">Skip to content</a>
+    <SiteHeader section={section} />
+    <main id="main" class="wrap" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

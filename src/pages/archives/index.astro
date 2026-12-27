@@ -1,0 +1,22 @@
+---
+import ArchiveList from '../../components/ArchiveList.astro';
+import Intro from '../../components/Intro.astro';
+import Link from '../../components/Link.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { archiveArticles, publishedProjects } from '../../lib/content';
+import { projectPath } from '../../lib/site';
+
+const description = 'Four earlier academic and personal projects. Explore the original analyses, code and charts from 2018 and 2019.';
+const articles = await archiveArticles();
+const featured = (await publishedProjects()).find(({ data }) => data.featured);
+---
+<SiteLayout title="Archives" {description} pageClass="archives">
+  <Intro kicker="2018 – 2019" title="Archives" {description} />
+  <ArchiveList {articles} />
+  {featured && (
+    <div class="archive-call row">
+      <h2>Featured case study</h2>
+      <Link href={projectPath(featured.data.slug)}>{featured.data.title}</Link>
+    </div>
+  )}
+</SiteLayout>

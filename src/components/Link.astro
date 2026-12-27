@@ -1,0 +1,12 @@
+---
+import Arrow from './Arrow.astro';
+
+interface Props {
+  href: string;
+  style?: 'link' | 'button' | 'plain';
+  external?: boolean;
+  arrow?: boolean;
+}
+const { href, style = 'link', external = false, arrow = true } = Astro.props;
+---
+<a class={style === 'plain' ? undefined : style} href={href}><slot />{arrow && <Arrow external={external} />}</a>

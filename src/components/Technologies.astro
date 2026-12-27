@@ -1,0 +1,17 @@
+---
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+<div class="tech" role="list" aria-label="Technologies">
+  {items.map((item, index) => (
+    <Fragment>
+      {index > 0 && <span aria-hidden="true"> · </span>}
+      <span class="tech-name" role="listitem">{item}</span>
+    </Fragment>
+  ))}
+</div>
+<style>
+  .tech-name { color: inherit; }
+</style>

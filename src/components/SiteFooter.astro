@@ -1,0 +1,11 @@
+---
+import Link from './Link.astro';
+import { owner, profiles } from '../lib/site';
+---
+<footer id="footer" class="wrap foot">
+  <a class="brand" href="/">{owner}</a>
+  <div class="social">
+    <Link style="plain" href={profiles.github} external>GitHub</Link>
+    <Link style="plain" href={profiles.linkedin} external>LinkedIn</Link>
+  </div>
+</footer>

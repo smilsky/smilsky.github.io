@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Arrow from './Arrow.astro';
+import { displayDate } from '../lib/site';
+
+interface Props {
+  articles: CollectionEntry<'archive'>[];
+  headingLevel?: 2 | 3;
+}
+const { articles, headingLevel = 2 } = Astro.props;
+const Title = headingLevel === 2 ? 'h2' : 'h3';
+---
+<div class="entries">
+  {articles.map(({ data }) => (
+    <a class="entry" href={data.canonicalPath}>
+      <time datetime={data.date}>{displayDate(data.date)}</time>
+      <div>
+        <Title class="entry-title">{data.title}</Title>
+        <p>{data.description}</p>
+      </div>
+      <span class="kicker">{data.technologies[0]}</span>
+      <Arrow />
+    </a>
+  ))}
+</div>

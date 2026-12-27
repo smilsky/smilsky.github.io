@@ -1,0 +1,26 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+const { headings } = Astro.props;
+---
+<aside>
+  {headings.length > 0 && (
+    <details>
+      <summary>On this page</summary>
+      <nav aria-label="Article contents">
+        <ul role="list">
+          {headings.map(({ slug, text, depth }) => (
+            <li class:list={[depth > 2 && 'pl-4']}><a href={`#${slug}`}>{text}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  )}
+  <label class="wrap-code">
+    <input type="checkbox" />
+    Wrap long code lines
+  </label>
+</aside>

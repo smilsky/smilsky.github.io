@@ -1,0 +1,28 @@
+---
+import Link from './Link.astro';
+import { navigation, owner, profiles } from '../lib/site';
+
+interface Props {
+  section?: 'Projects' | 'Archives';
+}
+const { section } = Astro.props;
+const path = Astro.url.pathname;
+---
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${owner} home`}>
+      <svg width="48" height="30" viewBox="0 0 48 30" aria-hidden="true" fill="currentColor">
+        <path d="M0 27 13 3h6L6 27zm12 0 9-17 3 6-6 11z" fill="var(--accent)" />
+        <path d="M48 3H33a8 8 0 0 0 0 16h4a1.5 1.5 0 0 1 0 3H24l-3 5h16a7 7 0 0 0 0-14h-4a2 2 0 0 1 0-4h12Z" />
+      </svg>
+    </a>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      {navigation.map(({ href, label }) => (
+        <a href={href} aria-current={path === href ? 'page' : label === section ? 'location' : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <Link href={profiles.linkedin} external>LinkedIn</Link>
+  </div>
+</header>

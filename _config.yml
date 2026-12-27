@@ -192,7 +192,14 @@ exclude:
   - Rakefile
   - README
   - tmp
-  - /docs # ignore Minimal Mistakes /docs
+  - /docs # project documentation and design prototypes
+  - /src
+  - /public
+  - /dist
+  - /scripts
+  - /astro.config.mjs
+  - /tsconfig.json
+  - /package-lock.json
   - /test # ignore Minimal Mistakes /test
 keep_files:
   - .git

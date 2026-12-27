@@ -1,0 +1,115 @@
+---
+slug: maven-toys-retail-intelligence
+title: Maven Toys
+subtitle: Retail intelligence
+summary: What drove sales growth, and where might stock run short? An analysis of 50 stores in a fictional Mexican toy chain.
+featuredSummary: What drove revenue growth across 50 stores? A sales and inventory analysis for a fictional Mexican toy retailer.
+introduction: Maven Toys is a fictional toy retailer in Mexico. I used 829,262 sales records and a single inventory snapshot to investigate revenue growth and identify products at risk of running out.
+topics: [Data analytics]
+technologies: [MySQL, Power BI, DAX]
+status: published
+featured: true
+cover:
+  src: /project-images/executive_overview.png
+  alt: Executive report showing monthly revenue, store rankings and margins. Toys led revenue while Electronics led gross margin.
+  caption: Power BI  /  Executive overview
+repository: https://github.com/smilsky/maven-toys-retail-intelligence
+links:
+  - label: Data model
+    href: https://github.com/smilsky/maven-toys-retail-intelligence/blob/8285054fc0b59f6b06bb9525dc7dd71f9bbd8d3f/docs/data_model.md
+  - label: DAX measures
+    href: https://github.com/smilsky/maven-toys-retail-intelligence/blob/8285054fc0b59f6b06bb9525dc7dd71f9bbd8d3f/docs/dax_measures.md
+  - label: Validation
+    href: https://github.com/smilsky/maven-toys-retail-intelligence/blob/8285054fc0b59f6b06bb9525dc7dd71f9bbd8d3f/docs/validation.md
+  - label: Inventory method
+    href: https://github.com/smilsky/maven-toys-retail-intelligence/blob/8285054fc0b59f6b06bb9525dc7dd71f9bbd8d3f/docs/inventory_methodology.md
+  - label: Business findings
+    href: https://github.com/smilsky/maven-toys-retail-intelligence/blob/8285054fc0b59f6b06bb9525dc7dd71f9bbd8d3f/docs/business_insights.md
+  - label: Download Power BI report
+    href: https://github.com/smilsky/maven-toys-retail-intelligence/releases/download/v1.0.0/Maven.Toys.-.Retail.Performance.pbix
+  - label: Download project source and SQL
+    href: https://github.com/smilsky/maven-toys-retail-intelligence/archive/8285054fc0b59f6b06bb9525dc7dd71f9bbd8d3f.zip
+---
+
+import ReportFigure from '../../components/ReportFigure.astro';
+
+<section class="report-section" id="overview">
+  <div class="kicker">01 &nbsp; / &nbsp; Executive overview</div>
+
+  ## What did the chain earn?
+
+  <ReportFigure
+    file="executive_overview.png"
+    number="01"
+    title="Executive overview"
+    alt="Executive report showing monthly revenue, store rankings and margins. Toys led revenue while Electronics led gross margin."
+    aboveFold
+  />
+
+  <div class="copy">
+
+  Across 50 stores, Maven Toys recorded $14.44 million in revenue and $4.01 million in gross profit from January 2022 through September 2023. Gross margin was 27.79%.
+
+  Toys brought in the most revenue. Electronics earned the highest gross margin at 44.57%. For an assortment review, I’d look at both the dollars a category contributes and the margin on each sale.
+
+  </div>
+</section>
+
+<section id="growth">
+  <div class="kicker">02 &nbsp; / &nbsp; Commercial performance</div>
+
+  ## What drove revenue growth?
+
+  <ReportFigure
+    file="commercial_performance.png"
+    number="02"
+    title="Commercial performance"
+    alt="Revenue waterfall showing the positive volume effect and a smaller negative product mix effect, alongside category and store comparisons."
+  />
+
+  <div class="copy">
+
+  Sales records end in September 2023. Comparing January through September in both years, revenue rose 30.86% while unit sales rose 40.75%. Why did revenue grow more slowly?
+
+  At the previous year’s average selling price, the extra units would have added $2.17 million. A shift toward less expensive products offset $0.53 million, leaving $1.64 million in additional revenue.
+
+  The model uses fixed catalog prices and costs. The change in average selling price reflects what people bought. The data can’t tell us whether stores offered discounts.
+
+  </div>
+</section>
+
+<section id="inventory">
+  <div class="kicker">03 &nbsp; / &nbsp; Inventory intelligence</div>
+
+  ## Where could stock run short?
+
+  <ReportFigure
+    file="inventory_intelligence.png"
+    number="03"
+    title="Inventory intelligence"
+    alt="Inventory report showing shortage exposure and excess stock by category. Toys ranked highest on both measures."
+  />
+
+  <div class="copy">
+
+  The dataset contains one undated stock count. I assumed October 1, 2023 and used September’s daily sales rate to estimate demand for each product at each store. Missing inventory records stay separate from confirmed zero stock.
+
+  At Zacatecas 1, the store sold 298 units of Magic Sand in September and had two left in the snapshot. At that pace the stock would cover about a fifth of a day. A 30-day supply target would call for 296 additional units there.
+
+  Across the chain, the same target suggests replenishing 32,789 units. The model estimates $37,507.48 in potential revenue exposure over seven days.
+
+  </div>
+
+  <p class="note"><strong>How to read the estimate.</strong> Exposure measures a possible shortfall. Actual lost sales and historical stock movements are unknown. The supply target is a planning assumption, and the scenario leaves out supplier lead times and incoming orders.</p>
+</section>
+
+<section id="method">
+  <div class="kicker">Methodology</div>
+
+  ## From source files to measures
+
+  I loaded the Mexico Toy Sales dataset from Maven Analytics into MySQL, checked the keys and kept sales transactions separate from the inventory snapshot. The two tables share products and stores. Only the sales table connects to the calendar, so changing the sales period can’t rewrite the inventory snapshot.
+
+  In Power BI, I used DAX to compare matching months and calculate stock needs for each store and product before adding them up. This prevents a surplus in one store from masking a shortage in another. Independent SQL checks reconcile key measures.
+
+</section>

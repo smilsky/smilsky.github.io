@@ -1,0 +1,148 @@
+---
+import type { ImageMetadata } from 'astro';
+import Link from '../../components/Link.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { owner, profiles } from '../../lib/site';
+
+const description = 'Senior Data Analyst with over six years of experience delivering end-to-end analytics and business intelligence solutions across B2B payments, B2C fintech, AdTech and digital products.';
+const portraits = import.meta.glob<ImageMetadata>('../../assets/portrait.jpg', {
+  eager: true,
+  import: 'default',
+});
+const portrait = portraits['../../assets/portrait.jpg'];
+---
+<SiteLayout title="About" {description}>
+  <div class:list={['profile-hero', { 'has-portrait': portrait }]}>
+    <div>
+      <div class="kicker">About</div>
+      <h1 id="page-title">{owner}<span>.</span></h1>
+      <p class="profile-title">Senior Data Analyst | Business Intelligence | Product Analytics</p>
+      <div class="actions">
+        <Link href={profiles.linkedin} style="plain" external>LinkedIn</Link>
+        <Link href={profiles.github} style="plain" external>GitHub</Link>
+      </div>
+    </div>
+    {portrait && (
+      <img
+        class="profile-portrait"
+        src={portrait.src}
+        alt={owner}
+        width={portrait.width}
+        height={portrait.height}
+        decoding="async"
+      />
+    )}
+  </div>
+
+  <section class="profile-section" aria-labelledby="summary">
+    <h2 id="summary">Executive summary</h2>
+    <div class="profile-copy">
+      <p>{description}</p>
+      <p>My expertise spans advanced SQL, business intelligence, data modeling, experimentation, analytical pipeline development and reporting automation. I combine technical expertise with a business-oriented approach to understanding performance, identifying growth opportunities and supporting decision-making.</p>
+      <p>My professional interests extend into data engineering, modern analytics architectures and AI-driven analytical solutions.</p>
+    </div>
+  </section>
+
+  <section class="profile-section" aria-labelledby="experience">
+    <h2 id="experience">Professional experience</h2>
+    <div class="profile-experience">
+      <article class="profile-role">
+        <div class="profile-role-heading">
+          <h3>Grid Dynamics</h3>
+          <p class="profile-position">Senior Analyst</p>
+          <p class="profile-period"><time datetime="2025-03">March 2025</time> – <time datetime="2026-12">December 2026</time></p>
+        </div>
+        <div class="profile-copy">
+          <p>Developed business intelligence solutions for a global payments company, focusing on B2B payment products, transaction performance, authorization rates and customer activity.</p>
+          <p>Worked across product adoption, payment performance and customer segmentation, collaborating with business stakeholders and data engineers to define analytical requirements, establish KPIs and ensure data quality.</p>
+          <p><strong>Technologies:</strong> SQL, Trino, Tableau, Payment Analytics.</p>
+        </div>
+      </article>
+      <article class="profile-role">
+        <div class="profile-role-heading">
+          <h3>TrafficDNA</h3>
+          <p class="profile-position">Business Intelligence Analyst</p>
+          <p class="profile-period"><time datetime="2020-02">February 2020</time> – <time datetime="2024-12">December 2024</time></p>
+        </div>
+        <div class="profile-copy">
+          <p>Delivered end-to-end analytics and BI solutions across multiple business models, including subscription-based fintech, AdTech, lead generation and digital gaming.</p>
+          <p>My responsibilities covered the entire analytical lifecycle, from data extraction, transformation and modeling to dashboard development, experimentation and business recommendations.</p>
+          <p>Key areas of work included:</p>
+          <ul>
+            <li>Product analytics and A/B testing.</li>
+            <li>Subscription economics and monetization.</li>
+            <li>Marketing attribution and customer acquisition.</li>
+            <li>Revenue forecasting and variance analysis.</li>
+            <li>Fraud monitoring and anomaly detection.</li>
+            <li>Algorithmic traffic allocation and revenue optimization.</li>
+            <li>ETL/ELT pipelines and reporting automation.</li>
+          </ul>
+          <p>Collaborated with operational teams, executive leadership and data engineers, while maintaining technical documentation and mentoring junior analysts.</p>
+          <p><strong>Technologies:</strong> SQL, Python, Tableau, Power BI, Excel, ETL/ELT.</p>
+        </div>
+      </article>
+      <article class="profile-role">
+        <div class="profile-role-heading">
+          <h3>NDA</h3>
+          <p class="profile-position">Data Analyst</p>
+          <p class="profile-period"><time datetime="2019-08">August 2019</time> – <time datetime="2020-02">February 2020</time></p>
+        </div>
+        <div class="profile-copy">
+          <p>Analyzed digital traffic performance, conversion funnels and lead generation processes to support experimentation and operational optimization.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="profile-section" aria-labelledby="expertise">
+    <h2 id="expertise">Technical expertise</h2>
+    <div class="profile-skills">
+      <div>
+        <h3>SQL &amp; Data Platforms</h3>
+        <p>Advanced SQL, MySQL, ClickHouse, Amazon Redshift, BigQuery, Trino, SQL Server, MongoDB.</p>
+      </div>
+      <div>
+        <h3>Business Intelligence</h3>
+        <p>Tableau, Power BI, Power Query, DAX, advanced Excel.</p>
+      </div>
+      <div>
+        <h3>Data Engineering &amp; Modeling</h3>
+        <p>ETL/ELT, data warehousing, dimensional modeling, data marts, data quality and reconciliation.</p>
+      </div>
+      <div>
+        <h3>Product &amp; Business Analytics</h3>
+        <p>Funnel analysis, cohorts, retention, monetization, subscription economics, marketing attribution and payment analytics.</p>
+      </div>
+      <div>
+        <h3>Statistics &amp; Experimentation</h3>
+        <p>A/B testing, hypothesis testing, sample size estimation, forecasting and anomaly detection.</p>
+      </div>
+      <div>
+        <h3>Python &amp; Automation</h3>
+        <p>Pandas, NumPy, SQLAlchemy, database integrations, incremental ETL and workflow automation.</p>
+      </div>
+      <div>
+        <h3>AI &amp; Modern Analytics</h3>
+        <p>LLM-assisted development, analytical automation and AI output validation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="profile-section" aria-labelledby="education">
+    <h2 id="education">Education &amp; certifications</h2>
+    <div class="profile-role">
+      <div class="profile-role-heading">
+        <h3>University of Oklahoma</h3>
+        <p class="profile-position">Norman, Oklahoma, USA</p>
+        <p class="profile-period"><time datetime="2014">2014</time>–<time datetime="2019">2019</time></p>
+      </div>
+      <div class="profile-copy">
+        <ul>
+          <li>M.S. in Management Information Systems.</li>
+          <li>B.B.A. in International Business and Management Information Systems.</li>
+          <li>SAP ERP Business Process Integration certification.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

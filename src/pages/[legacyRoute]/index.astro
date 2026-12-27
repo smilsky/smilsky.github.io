@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import ArchiveArticleLayout from '../../layouts/ArchiveArticleLayout.astro';
+import { archiveArticles } from '../../lib/content';
+
+export const getStaticPaths = (async () =>
+  (await archiveArticles()).map((entry) => ({
+    params: { legacyRoute: entry.data.canonicalPath.slice(1, -1) },
+    props: { entry },
+  }))) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<ArchiveArticleLayout {entry} {headings}>
+  <Content />
+</ArchiveArticleLayout>

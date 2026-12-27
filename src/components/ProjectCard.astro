@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { projectPath } from '../lib/site';
+import Figure from './Figure.astro';
+import Link from './Link.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import Technologies from './Technologies.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  featured?: boolean;
+  wide?: boolean;
+}
+const { project: { data }, featured = false, wide = false } = Astro.props;
+const href = projectPath(data.slug);
+const cover = data.cover;
+const Title = featured ? 'h2' : 'h3';
+---
+<article class={featured ? 'feature' : 'work'}>
+  {!featured && cover && (
+    <a class="cover" href={href} aria-label={`${data.title} case study`}>
+      <ResponsiveImage
+        src={cover.src}
+        alt={cover.alt}
+        sizes={wide ? '(max-width: 740px) 82vw, (max-width: 900px) 38vw, 590px' : '(max-width: 740px) 82vw, (max-width: 1370px) 40vw, 550px'}
+        maxWidth={1200}
+      />
+    </a>
+  )}
+  <div class:list={[featured ? 'summary' : 'brief', 'min-w-0']}>
+    {featured && <div class="kicker">Featured project</div>}
+    {!featured && data.subtitle && <div class="kicker">{data.subtitle}</div>}
+    <Title>{data.title}</Title>
+    {featured && data.subtitle && <p class="subtitle">{data.subtitle}</p>}
+    <p>{featured ? data.featuredSummary ?? data.summary : data.summary}</p>
+    <Technologies items={data.technologies} />
+    <Link href={href}>View case study<span class="sr-only"> for {data.title}</span></Link>
+  </div>
+  {featured && cover && (
+    <Figure src={cover.src} alt={cover.alt} caption={cover.caption ?? data.title}
+      sizes="(max-width: 740px) 85vw, (max-width: 800px) 87vw, (max-width: 980px) 49vw, (max-width: 1370px) 52vw, 715px"
+      linkLabel={`${data.title} executive overview screenshot`} maxWidth={1440} />
+  )}
+</article>

@@ -1,0 +1,28 @@
+---
+import Intro from '../../components/Intro.astro';
+import Link from '../../components/Link.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { groupsByLabel, publishedProjects } from '../../lib/content';
+
+const description = 'Case studies in data preparation, modeling and analysis, with the methods and source files behind each report.';
+const projects = await publishedProjects();
+// Use each project's primary topic for its card, with secondary topics retained in collection metadata.
+const groups = groupsByLabel(projects, ({ data }) => data.topics.slice(0, 1), 'Data analytics');
+---
+<SiteLayout title="Projects" {description}>
+  <Intro kicker="Selected work" title="Projects" {description} />
+  {groups.map(({ id, label, entries }) => (
+    <section id={id} class="project-group">
+      <h2>{label}</h2>
+      {entries.length > 0 && (
+        <div class="works">
+          {entries.map((project) => <ProjectCard {project} wide={entries.length === 1} />)}
+        </div>
+      )}
+    </section>
+  ))}
+  <div class="archive-call row">
+    <Link href="/archives/">Browse earlier work</Link>
+  </div>
+</SiteLayout>
