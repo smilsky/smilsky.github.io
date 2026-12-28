@@ -13,10 +13,10 @@ published: false
 
 ## Approved design · Concept A
 
-Use Technical Minimalism as the visual reference. Its prototype is in `docs/design/a/index.html` on `portfolio-redesign` at `6041373`. Preserve the AS mark, abstract wave, graphite background (`#0c0f14`), cool white text (`#f3f6fb`), pale blue accents (`#92bbff`), DM Sans and IBM Plex Mono. Keep the introduction broad enough to cover data analysis, modeling and reporting. Maven Toys is one example of the work.
+Use Technical Minimalism as the visual reference. Its prototype is in `docs/design/a/index.html` on `portfolio-redesign` at `6041373`. Preserve the AS mark, graphite background (`#0c0f14`), cool white text (`#f3f6fb`), pale blue accents (`#92bbff`), DM Sans and IBM Plex Mono. The owner selected a decorative global data network to replace the prototype wave. Keep the introduction broad enough to cover data analysis, modeling and reporting. Maven Toys is one example of the work.
 
 - Main navigation follows Home, Projects, About, Archives and the external LinkedIn profile. Keep expertise on the homepage. Projects opens the index. The featured case study links directly to Maven Toys.
-- Home keeps the wave, name, project and GitHub actions, featured project and earlier work. The professional introduction covers data analytics, business intelligence and product analytics. Show six expertise areas in three columns at desktop widths and one column on smaller screens.
+- Home shows the global data network, name, project and GitHub actions, featured project and earlier work. The professional introduction covers data analytics, business intelligence and product analytics. Show six expertise areas in three columns at desktop widths and one column on smaller screens.
 - About pairs the name and professional title with the owner-supplied portrait and LinkedIn and GitHub links. The portrait uses its original proportions, a subtle border and a stacked layout on phones. Omit the portrait and its column when the source JPEG is absent. Follow the hero with the executive summary, reverse-chronological experience, seven expertise categories, and education and certifications. Use dividing rules and aligned role details for experience. The public profile uses professional links as its contact options.
 - Use one wide card for a single project and a two-column grid for multiple projects, stacking on small screens. Cards support a cover, title, subtitle, summary, technologies and case study link. The grid demonstration, sample projects and review controls are archived with the prototypes.
 - Give all four archive articles the shared site frame, dated title, technologies, cover, readable text column, optional contents, highlighted scrollable code with wrapping control, table headers, captioned figures with full-size links and archive navigation. Preserve the original analyses and canonical paths below. Prototype filenames and temporary section anchors are local to design review.
@@ -47,7 +47,7 @@ src/
   content.config.ts             # Collection loaders and schemas
   content/projects/             # Maven Toys case study and future professional projects
   content/archive/              # Four migrated historical articles
-  assets/                       # Wave, fonts, licenses, portrait and project screenshot originals
+  assets/                       # Hero artwork, fonts, licenses, portrait and project screenshot originals
   components/                   # Navigation, introductions, cards, figures and article controls
   layouts/                      # Site frame, case study and historical article
   lib/                          # Collection queries, historical heading rule, canonical URLs and XML
@@ -129,6 +129,7 @@ The `archive` collection keeps the original title, date, and tags, plus a short 
 - Emit descriptive page titles and summaries, absolute self-canonicals, and relevant Open Graph metadata. Keep navigation and XML URLs aligned with the canonical spelling and trailing slashes. Emit Atom XML at `/feed.xml` with `application/atom+xml` discovery metadata in the HTML. Include the four full historical article bodies, original feed identity and per-entry metadata. Preserve the observed historical entry IDs, which omit the trailing slash, and keep the trailing slash in entry links. Generate a valid URL set directly at `/sitemap.xml`.
 - Target WCAG 2.2 AA. Use semantic landmarks and headings, keyboard-operable controls, visible focus, sufficient contrast, and responsive reflow. Verify chart descriptions, accessible tables, and usable code blocks. Check navigation with keyboard and a screen reader and supplement manual checks with automated checks. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - Serve appropriately sized responsive images with intrinsic dimensions. Load below-the-fold imagery lazily and prioritize above-the-fold media only when it improves measured performance. The supplied 1200 × 1500 portrait is served as its original 144 KiB JPEG with dimensions reserved.
+- Render the conceptual global data network as one static decorative background in the shared hero and introductions. Follow the owner's mockup for the six nodes, eight arcs, and blue edge illumination. Serve the pre-rendered lighting in two AVIF densities with the editable SVG as a fallback. Keep Russia geographically present with all connection endpoints outside its territory. Keep the retired editable wave SVG as a reference. [Artwork source](ASSET_SOURCES.md#portfolio-images-and-artwork)
 - The four historical covers use owner-optimized source images, display responsive derivatives and link to the originals at their existing URLs. Retain the large compatibility copies at `assets/images/crimes.jpg` and `images/about.jpg`. The [development log](DEVELOPMENT_LOG.md) records the pre-optimization measurements and release checks.
 
 ## Build, testing, and deployment

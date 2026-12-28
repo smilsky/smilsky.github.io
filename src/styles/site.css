@@ -429,9 +429,14 @@ figcaption,
   content: '';
   position: absolute;
   inset: 0 -4% 0 auto;
-  width: 56%;
+  width: 52%;
   z-index: -1;
-  background: url(../assets/contours.svg) center/100% auto no-repeat;
+  background: url(../assets/global-data-network.svg) center/contain no-repeat;
+  background-image: image-set(
+    url(../assets/global-data-network-624.avif) type("image/avif") 1x,
+    url(../assets/global-data-network-1248.avif) type("image/avif") 2x,
+    url(../assets/global-data-network.svg) type("image/svg+xml") 1x
+  );
 }
 .hero p,
 .intro p {
@@ -575,7 +580,7 @@ figcaption a {
   }
   .hero:after,
   .intro:after {
-    width: 52%;
+    width: 40%;
   }
 }
 @media (max-width: 800px) {
@@ -592,10 +597,6 @@ figcaption a {
   .hero p,
   .intro p {
     max-width: 38ch;
-  }
-  .hero:after,
-  .intro:after {
-    opacity: 0.27;
   }
   .entry {
     grid-template-columns: 1fr;
@@ -614,11 +615,12 @@ figcaption a {
   }
   .hero:after {
     width: 100%;
+    max-width: 560px;
+    inset-inline: 0;
+    margin-inline: auto;
     top: auto;
     bottom: 0;
     height: clamp(9.25rem, 36vw, 13rem);
-    background-size: min(100%, 560px) auto;
-    opacity: 1;
   }
   .intro:after {
     display: none;

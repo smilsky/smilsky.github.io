@@ -181,3 +181,30 @@ The homepage and case study executive screenshots each used a 104 KiB derivative
 
 - The owner confirmed the starting Pages settings as branch deployment from `master` at `/ (root)`. The release commit, Linux CI run, actual last successful Jekyll deployment SHA, and recovery branch still need to be recorded. The owner will rehearse rollback and confirm the remaining real-device, cross-browser and screen-reader review before cutover. The historical LA catalog link was previously reported unavailable and retains its original destination.
 - Next, the owner reviews and commits the staged candidate and pushes only `portfolio-release` for Linux CI. Promote after verifying the rollback branch and switching Pages to GitHub Actions. Production dispatch and smoke checks follow the runbook.
+
+## Wave rendering fix
+
+Work started on `fix-wave-flickering` at `1e35fe9fddb048d84eb47944b5b9f48e17cba9b9` with a clean index and working tree. The global data network supersedes this experiment.
+
+- The supplied camera recording shows banding in the densely spaced blue strokes during scrolling. The source uses 0.95-unit strokes in a 760-unit viewBox, with the tightest spacing near the crossings. The shared CSS scales the SVG to fractional widths and scrolls it with the page. Direct Chrome captures also show fine aliasing near the crossings. The recording includes motion ghosting on other page elements, so it cannot isolate the contribution of the physical display and camera.
+- Replaced the shared background with four transparent, prefiltered WebPs, preserving the curve count, gradients, placement, opacity and existing mobile visibility. Compared PNG and WebP at equivalent resolutions. WebP reduced transfer size and the chosen filter softened the high-frequency detail near the crossings while retaining the broader linework. Each visible wave loaded one 25–189 KiB asset. The SVG is byte-identical to the entry revision.
+- Scrolled the production preview in Chrome with wheel input and an emulated phone touch gesture across five widths from 390 to 1440 CSS pixels and DPRs 1, 1.25, 2 and 3. Compared screenshots at successive wheel offsets after aligning them to the scroll displacement. The raster lowered peak frame-to-frame pixel variation in five of seven configurations. Both versions measured zero on the 1440 px, DPR 1 sample, and both were near zero on the 768 px, DPR 1.25 sample. Verified one selected asset per visible wave across Home, Projects, Archives, Tags and Maven Toys, and verified that hidden mobile intro waves made no image request.
+- The lockfile install, Astro check, production build and artifact verifier with the archived live baseline passed. The verifier checked ten pages, 404 references, original asset paths, Atom and sitemap. Axe, keyboard skip navigation and Chrome accessibility-tree checks passed on the five affected pages at 390 and 1440 CSS pixels.
+- Real-device, cross-browser and hands-on screen-reader checks remained pending at the end of the experiment.
+
+## Global data network artwork
+
+The first local candidate used the owner's written art direction. Work continued on `fix-wave-flickering` at `1e35fe9fddb048d84eb47944b5b9f48e17cba9b9`.
+
+- Built one decorative SVG with simplified Equal Earth coastlines, navy land, pale blue arcs and soft endpoint glows. Land comes from Natural Earth. All endpoints are outside Russia. The artwork represents no measured data or actual connections. [Artwork provenance](ASSET_SOURCES.md#portfolio-images-and-artwork)
+- Replaced the wave background in the shared styles used by Home, Projects, Archives, Tags and Maven Toys. The map fits alongside text at desktop widths and below the Home actions on narrow screens. The existing narrower-screen visibility of the other introductions was preserved. The editable wave SVG remains in source. Removed the four experimental wave WebPs from the working tree and verified that the production artifact contains only the new artwork.
+- Compared the static SVG with an antialiased WebP prototype during Chrome wheel and emulated touch scrolling. The chosen SVG showed zero pixel variation at sampled wheel offsets after alignment, across eight width and DPR combinations. It transfers as one 29 KB file with no runtime image filters, animations or scripts.
+- Checked the five affected routes at widths from 320 to 1920 CSS pixels and DPRs from 1 to 3. Verified the previous text bounds, no artwork on text, no horizontal overflow, one request per visible map and no request for hidden artwork. Targeted axe, keyboard skip-navigation and Chrome accessibility-tree checks passed. The About template and portrait match the entry revision.
+- Type checking, the production build and the artifact verifier passed. The verifier checked ten pages, 404 HTML references, legacy assets, Atom and sitemap against the archived baseline.
+
+### Refinement against the owner's mockup
+
+- Recreated the standalone map with the mockup's six nodes, eight arcs, dark navy land and illuminated coastlines. Cropped the equirectangular view to match the mockup's extent. Every endpoint lies outside Russia. The artwork contains no labels, internal boundaries or annotations.
+- Compared vector rendering with raster proofs and selected pre-rendered AVIF lighting. Chrome selected one transparent image per visible map at about 49 or 125 KiB. The editable SVG also serves as a fallback. Kept the shared artwork positions, text and responsive behavior from the previous pass. [Regeneration recipe](ASSET_SOURCES.md#regenerate-the-map-images)
+- Rechecked Chrome wheel and touch scrolling, artwork clearance, horizontal overflow, text positions and asset requests across the same 320–1920 CSS pixel range and DPRs from 1 to 3. Targeted axe, keyboard skip-navigation and accessibility-tree checks passed. Type checking, the production build and the verifier against the archived baseline passed again.
+- The [Maven Toys preview](http://127.0.0.1:4323/projects/maven-toys-retail-intelligence/) is ready for comparison and scrolling review on the owner's physical display. Deployment requires separate owner approval.

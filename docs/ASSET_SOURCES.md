@@ -17,8 +17,31 @@ The three 1600 × 900 originals in `src/assets/projects/` came from the `screens
 ## Portfolio images and artwork
 
 - The owner supplied and approved `src/assets/portrait.jpg` for the About page.
-- The AS mark and decorative `src/assets/contours.svg` originated in the Concept A exploration. The wave encodes no data.
+- The AS mark and retired `src/assets/contours.svg` originated in the Concept A exploration. The original wave remains available as an editable reference.
+- `src/assets/global-data-network.svg` uses a cropped equirectangular view of simplified coastlines from Natural Earth's public-domain 1:110m land data at tag `v5.1.2`. The owner's mockup guides the art direction. The arcs and their endpoints are decorative. They represent no business connections, personal locations or measured data. [Pinned land geometry](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson) · [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/)
 - The historical article images and compatibility assets come from the original portfolio. The four approved cover replacements are recorded in `6041373`. The retained original articles in `_posts/` hold their source references.
+
+### Regenerate the map images
+
+After editing the SVG, run this from the repository root with the locked dependencies installed. Sharp rasterizes the lighting at high resolution, then resamples the transparent artwork for standard and high-density displays.
+
+```sh
+node --input-type=module <<'JS'
+import sharp from 'sharp';
+
+const master = await sharp('src/assets/global-data-network.svg', { density: 192 })
+  .blur(1.05)
+  .png()
+  .toBuffer();
+
+for (const width of [624, 1248]) {
+  await sharp(master)
+    .resize({ width, kernel: 'mitchell' })
+    .avif({ quality: 64, effort: 6, chromaSubsampling: '4:4:4' })
+    .toFile(`src/assets/global-data-network-${width}.avif`);
+}
+JS
+```
 
 ## Fonts
 
