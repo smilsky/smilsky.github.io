@@ -17,6 +17,11 @@ const portrait = portraits['../../assets/portrait.jpg'];
       <div class="kicker">About</div>
       <h1 id="page-title">{owner}<span>.</span></h1>
       <p class="profile-title">Senior Data Analyst | Business Intelligence | Product Analytics</p>
+      <div class="profile-copy profile-summary" id="summary">
+        <p>{description}</p>
+        <p>My expertise spans advanced SQL, business intelligence, data modeling, experimentation, analytical pipeline development and reporting automation. I combine technical expertise with a business-oriented approach to understanding performance, identifying growth opportunities and supporting decision-making.</p>
+        <p>My professional interests extend into data engineering, modern analytics architectures and AI-driven analytical solutions.</p>
+      </div>
       <div class="actions">
         <Link href={profiles.linkedin} style="plain" external>LinkedIn</Link>
         <Link href={profiles.github} style="plain" external>GitHub</Link>
@@ -33,15 +38,6 @@ const portrait = portraits['../../assets/portrait.jpg'];
       />
     )}
   </div>
-
-  <section class="profile-section" aria-labelledby="summary">
-    <h2 id="summary">Executive summary</h2>
-    <div class="profile-copy">
-      <p>{description}</p>
-      <p>My expertise spans advanced SQL, business intelligence, data modeling, experimentation, analytical pipeline development and reporting automation. I combine technical expertise with a business-oriented approach to understanding performance, identifying growth opportunities and supporting decision-making.</p>
-      <p>My professional interests extend into data engineering, modern analytics architectures and AI-driven analytical solutions.</p>
-    </div>
-  </section>
 
   <section class="profile-section" aria-labelledby="experience">
     <h2 id="experience">Professional experience</h2>

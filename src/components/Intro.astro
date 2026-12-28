@@ -8,8 +8,10 @@ interface Props {
 const { kicker, title, description, hero = false } = Astro.props;
 ---
 <div class={hero ? 'hero' : 'intro'}>
-  <div class="kicker">{kicker}</div>
-  <h1 id="page-title">{title}<span>.</span></h1>
-  <p>{description}</p>
-  <slot />
+  <div class="intro-content">
+    <div class="kicker">{kicker}</div>
+    <h1 id="page-title">{title}<span>.</span></h1>
+    <p>{description}</p>
+    <slot />
+  </div>
 </div>

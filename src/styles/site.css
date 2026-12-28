@@ -353,6 +353,8 @@ figcaption a {
   --sans: 'DM Sans', Arial, sans-serif;
   --mono: 'IBM Plex Mono', monospace;
   --width: 1220px;
+  --hero-padding: clamp(4rem, 6.2vw, 6rem);
+  --page-title-size: clamp(3.2rem, 7.15vw, 6.2rem);
 }
 header {
   border-bottom: 1px solid var(--line);
@@ -382,7 +384,7 @@ h3 {
   font-weight: 550;
 }
 h1 {
-  font-size: clamp(3.2rem, 7.15vw, 6.2rem);
+  font-size: var(--page-title-size);
   line-height: 1.04;
   margin: 0.22em 0;
 }
@@ -420,7 +422,7 @@ figcaption,
 .intro,
 .profile-hero {
   position: relative;
-  padding-block: clamp(4rem, 6.2vw, 6rem);
+  padding-block: var(--hero-padding);
   isolation: isolate;
   border-bottom: 1px solid var(--line);
 }
@@ -437,6 +439,28 @@ figcaption,
     url(../assets/global-data-network-1248.avif) type("image/avif") 2x,
     url(../assets/global-data-network.svg) type("image/svg+xml") 1x
   );
+}
+@media (width > 980px) {
+  .hero,
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .intro-content,
+  .hero:after,
+  .intro:after {
+    grid-area: 1 / 1;
+  }
+  /* Let the map reserve room in short heroes while sharing the Home inset. */
+  .hero:after,
+  .intro:after {
+    position: static;
+    aspect-ratio: 960 / 500;
+    align-self: start;
+    justify-self: end;
+    margin-inline-end: -4%;
+    margin-block: 1.5rem calc(1.5rem - var(--hero-padding));
+  }
 }
 .hero p,
 .intro p {
@@ -607,7 +631,8 @@ figcaption a {
     padding: 0.44rem 0.75rem;
   }
   .hero,
-  .intro {
+  .intro,
+  .profile-hero {
     padding: 3rem 0;
   }
   .hero {
@@ -754,6 +779,21 @@ figcaption a {
 }
 .mast .kicker:before {
   display: none;
+}
+@media (width > 980px) {
+  .mast {
+    padding-block-start: var(--hero-padding);
+    align-items: start;
+  }
+  .mast .kicker {
+    padding-block: 0;
+  }
+  .mast .kicker:before {
+    display: block;
+  }
+  .mast h1 {
+    margin-block-start: calc(var(--page-title-size) * 0.22);
+  }
 }
 .mast .kicker:hover {
   text-decoration: underline;
@@ -1047,7 +1087,7 @@ a.entry:focus-visible {
 .profile-hero.has-portrait {
   display: grid;
   grid-template-columns: minmax(0, 1fr) min(30%, 20rem);
-  align-items: center;
+  align-items: start;
   gap: clamp(2rem, 6vw, 6rem);
 }
 .profile-portrait {
@@ -1058,6 +1098,9 @@ a.entry:focus-visible {
   max-width: 48ch;
   font-size: clamp(1.05rem, 1.65vw, 1.35rem);
   color: var(--accent);
+}
+.profile-summary {
+  margin-top: 1.25rem;
 }
 .profile-section {
   margin-top: clamp(3rem, 6vw, 5.5rem);
@@ -1117,9 +1160,6 @@ a.entry:focus-visible {
   }
 }
 @media (max-width: 740px) {
-  .profile-hero {
-    padding-block: 3rem;
-  }
   .profile-hero.has-portrait,
   .profile-role {
     grid-template-columns: minmax(0, 1fr);
